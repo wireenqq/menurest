@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>HoneyDay — Меню</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', 'Georgia', serif;
+            background: #fff7b1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            max-width: 400px;
+            width: 100%;
+            background: #eff0a7;
+            border-radius: 38px;
+            padding: 18px 16px 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.06);
+        }
+
+        .dynamic-island {
+            width: 120px;
+            height: 30px;
+            background: #1a1a1a;
+            border-radius: 20px;
+            margin: 0 auto 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dynamic-island span {
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin: 0 4px;
+        }
+
+        .dynamic-island span:first-child {
+            width: 50px;
+            height: 8px;
+            border-radius: 6px;
+            background: #2a2a2a;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 28px 20px 32px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .logo h1 {
+            font-family: 'Mr Dafoe', cursive;
+            font-size: 100px;
+            font-weight: 400;
+            color: #4f4a3c;
+            line-height: 1;
+            letter-spacing: 0px;
+            text-transform: none;
+            margin-bottom: 2px;
+        }
+
+        .logo .sub {
+            font-size: 12px;
+            color: #545252;
+            margin-top: 2px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-family: 'Times New Roman', 'Georgia', serif;
+        }
+
+        .divider {
+            width: 32px;
+            height: 1.5px;
+            background: #c4bdb6;
+            margin: 12px auto 18px;
+        }
+
+        .work-hours {
+            font-size: 13px;
+            color: #545252;
+            margin-bottom: 18px;
+            letter-spacing: 0.3px;
+            font-family: 'Times New Roman', 'Georgia', serif;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            text-decoration: none;
+            text-align: center;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-radius: 12px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-menu {
+            background: #ede3c6;
+            color: #505049;
+        }
+        .btn-menu:hover {
+            background: #333333;
+            color: #ffffff;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #ffffff;
+            max-width: 520px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 24px 20px 20px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.20);
+            animation: slideUp 0.3s ease;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            border-radius: 20px;
+        }
+
+        .modal::-webkit-scrollbar {
+            width: 4px;
+        }
+        .modal::-webkit-scrollbar-track {
+            background: #f5f2ef;
+            border-radius: 20px;
+        }
+        .modal::-webkit-scrollbar-thumb {
+            background: #c4bdb6;
+            border-radius: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid #f0edea;
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            z-index: 10;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-family: 'Times New Roman', 'Georgia', serif;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: #f0edea;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            font-family: 'Times New Roman', 'Georgia', serif;
+        }
+
+        .modal-close:hover {
+            background: #e0dad4;
+        }
+
+        .menu-category {
+            font-size: 17px;
+            font-weight: 700;
+            color: #7a7a7a;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 18px 0 8px;
+            padding-bottom: 4px;
+            border-bottom: 1.5px solid #f0edea;
+            font-family: 'Times New Roman', 'Georgia', serif;
+        }
+
+        .menu-category:first-of-type {
+            margin-top: 0;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 8px 0;
+            border-bottom: 1px solid #f6f4f2;
+            gap: 12px;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-left {
+            text-align: left;
+            flex: 1;
+        }
+
+        .menu-item-name {
+            font-weight: 700;
+            color: #1a1a1a;
+            font-size: 25px;
+            line-height: 1.4;
+            font-family: 'Times New Roman', 'Georgia', serif;
+        }
+
+        .menu-item-desc {
+            font-size: 20px;
+            color: #7a7a7a;
+            display: block;
+            margin-top: 1px;
+            font-weight: 400;
+            font-family: 'Times New Roman', 'Georgia', serif;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            color: #1a1a1a;
+            font-size: 18px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding-top: 1px;
+            font-family: 'Times New Roman', 'Georgia', serif;
+        }
+
+        .menu-note {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #f7f2dd;
+            font-size: 15px;
+            color: #4a4a4a;
+            text-align: center;
+            line-height: 1.6;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            border-radius: 10px;
+        }
+
+        .topping-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            padding: 5px 0 7px 0;
+            border-bottom: 1px solid #f6f6f2;
+        }
+
+        .topping-item {
+            font-size: 20px;
+            color: #4a4a4a;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            font-style: italic;
+        }
+
+        .topping-item strong {
+            font-style: normal;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .topping-price {
+            font-weight: 700;
+            color: #1a1a1a;
+            font-style: normal;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .phone-frame { padding: 12px 10px 16px; border-radius: 30px; }
+            .card { padding: 20px 14px 24px; border-radius: 18px; }
+            .btn { font-size: 14px; padding: 13px 14px; border-radius: 10px; }
+            .modal { padding: 16px 12px; border-radius: 16px; }
+            .menu-item-name { font-size: 13.5px; }
+            .menu-item-price { font-size: 13.5px; }
+            .logo h1 { font-size: 50px; }
+            .topping-item { font-size: 12px; }
+            .menu-item-desc { font-size: 12px; }
+            .dynamic-island { width: 100px; height: 26px; }
+            .dynamic-island span:first-child { width: 40px; height: 6px; }
+            .dynamic-island span { width: 8px; height: 8px; }
+        }
+
+        @media (max-width: 360px) {
+            .btn { font-size: 12px; padding: 11px 10px; letter-spacing: 0.2px; }
+            .modal-header h2 { font-size: 17px; }
+            .phone-frame { padding: 8px 6px 12px; border-radius: 24px; }
+            .card { padding: 16px 10px 18px; border-radius: 14px; }
+            .logo h1 { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="phone-frame">
+        <div class="dynamic-island">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="card">
+            <div class="logo">
+                <a href="https://honey-day.ru/">
+                    <img src="https://static.tildacdn.com/tild3432-3138-4237-b662-356134613636/logo2.svg" 
+                         alt="Логотип HoneyDay Ресторан" 
+                         style="display: block; max-width: 180px; height: auto; margin-left: 75px;">
+                </a>
+                
+                <div class="sub">ресторан</div>
+            </div>
+            <div class="divider"></div>
+            <div class="work-hours">09:00 — 22:00</div>
+            <div class="btn-group">
+    <button class="btn btn-menu" id="openMenuBtn">Меню</button>
+</div>
+
+<!-- Ссылка на сайт -->
+<div style="margin-top: 14px; text-align: center;">
+    <a href="https://honey-day.ru/" 
+       target="_blank" 
+       style="
+           font-family: 'Times New Roman', 'Georgia';
+           font-size: 17px;
+           color: #484747;
+           text-decoration: none;
+           letter-spacing: 0.3px;
+          
+           padding-bottom: 2px;
+           transition: color 0.2s;
+       "
+       onmouseover="this.style.color='#4f4a3c'"
+       onmouseout="this.style.color='#7a7a7a'">
+        Посетите наш сайт ресторана
+    </a>
+</div>
+            
+        </div>
+    </div>
+
+    <!-- Модальное окно: Меню -->
+    <div class="modal-overlay" id="menuModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Меню</h2>
+                <button class="modal-close" id="closeMenuModal">×</button>
+            </div>
+
+      
+            <div class="menu-category">Завтраки</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Сет №1</span>
+                    <span class="menu-item-desc">Омлет / скребл + топпинг (один включен) + кофе/чай</span>
+                </div>
+                <span class="menu-item-price">450₽</span>
+            </div>
+            <div class="topping-row">
+                <span class="topping-item"><strong>Топпинги:</strong></span>
+                <span class="topping-item">Помидоры и перец <span class="topping-price">+100₽</span></span>
+                <span class="topping-item">Авокадо и ветчина <span class="topping-price">+100₽</span></span>
+                <span class="topping-item">Сыр и лосось <span class="topping-price">+100₽</span></span>
+                <span class="topping-item">Микс-салат <span class="topping-price">+50₽</span></span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Сет №2</span>
+                    <span class="menu-item-desc">Каша / блинчики / сырники + топпинг (один включен) + кофе/чай</span>
+                </div>
+                <span class="menu-item-price">450₽</span>
+            </div>
+            <div class="topping-row">
+                <span class="topping-item"><strong>Топпинги:</strong></span>
+                <span class="topping-item">Бабушкино варенье<span class="topping-price">+50₽</span></span>
+                <span class="topping-item">Мёд местных пчёл <span class="topping-price">+100₽</span></span>
+                <span class="topping-item">Сгущёнка <span class="topping-price">+50₽</span></span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Сет №3</span>
+                    <span class="menu-item-desc">Вафли + топпинг (один включен) + кофе/чай</span>
+                </div>
+                <span class="menu-item-price">450₽</span>
+            </div>
+            <div class="topping-row">
+                <span class="topping-item"><strong>Топпинги:</strong></span>
+                <span class="topping-item">Помидоры и перец <span class="topping-price">+100₽</span></span>
+                <span class="topping-item">Авокадо и ветчина <span class="topping-price">+100₽</span></span>
+                <span class="topping-item">Сыр и лосось <span class="topping-price">+100₽</span></span>
+                <span class="topping-item">Микс-салат <span class="topping-price">+50₽</span></span>
+            </div>
+
+            <div class="menu-note">
+                Кофе (эспрессо, капучино, американо, латте)<br>
+                чай пакетированный (черный, зеленый)<br>
+                Бокал игристого: +150₽
+            </div>
+
+            <div class="menu-category">Основное меню</div>
+            
+      
+            <div class="menu-category">Закуски</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Фоккача с мортаделлой</span>
+                    <span class="menu-item-desc">вяленные томаты, базилик</span>
+                </div>
+                <span class="menu-item-price">850₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Ассорти сыров</span>
+                    <span class="menu-item-desc">от местных фермеров</span>
+                </div>
+                <span class="menu-item-price">1500₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Антипасти с хамоном и фуэтом</span>
+                </div>
+                <span class="menu-item-price">1500₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Чиабатта с паштетами</span>
+                </div>
+                <span class="menu-item-price">650₽</span>
+            </div>
+
+         
+            <div class="menu-category">Салаты</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Тёплый салат с баклажанами</span>
+                </div>
+                <span class="menu-item-price">600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Цезарь с курицей,креветкой</span>
+                </div>
+                <span class="menu-item-price">650/850₽</span>
+            </div>
+
+ 
+      
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Зелёный салат с лососем и авокадо</span>
+                </div>
+                <span class="menu-item-price">1000₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Салат с дымной говядиной</span>
+                </div>
+                <span class="menu-item-price">600₽</span>
+            </div>
+
+            <!-- ===== ГОРЯЧИЕ ЗАКУСКИ ===== -->
+            <div class="menu-category">Горячие закуски</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Батат фри с трюфелем</span>
+                </div>
+                <span class="menu-item-price">600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Запечённый камамбер</span>
+                    <span class="menu-item-desc">с брусничным соусом и чиабаттой</span>
+                </div>
+                <span class="menu-item-price">750₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Фритто Мисто</span>
+                    <span class="menu-item-desc">с огуречным соусом</span>
+                </div>
+                <span class="menu-item-price">750₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Креветка в кляре</span>
+                    <span class="menu-item-desc">с соусом гуакамоле</span>
+                </div>
+                <span class="menu-item-price">900₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Брускетты</span>
+                    <span class="menu-item-desc">(лосось, ростбиф, креветка)</span>
+                </div>
+                <span class="menu-item-price">250₽</span>
+            </div>
+
+    
+            <div class="menu-category">Супы</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Суп куриный с лапшой</span>
+                </div>
+                <span class="menu-item-price">400₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Борщ</span>
+                    <span class="menu-item-desc">с бородинским хлебом и смальцем</span>
+                </div>
+                <span class="menu-item-price">750₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Похмельная солянка</span>
+                </div>
+                <span class="menu-item-price">690₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Финская уха</span>
+                </div>
+                <span class="menu-item-price">750₽</span>
+            </div>
+
+            
+            <div class="menu-category">Паста</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Карбонара</span>
+                </div>
+                <span class="menu-item-price">700₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Болоньезе</span>
+                </div>
+                <span class="menu-item-price">700₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Тальятели с морепродуктами</span>
+                </div>
+                <span class="menu-item-price">800₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Качо э Пепе</span>
+                </div>
+                <span class="menu-item-price">500₽</span>
+            </div>
+
+            <div class="menu-category">Основные блюда</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Чак-ролл стейк</span>
+                    <span class="menu-item-desc">с картофелем по-деревенски и соусом</span>
+                </div>
+                <span class="menu-item-price">1500₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Горячая тальятта из курицы</span>
+                    <span class="menu-item-desc">с микс-салатом и розовыми томатами</span>
+                </div>
+                <span class="menu-item-price">800₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Стейк-татаки из тунца</span>
+                    <span class="menu-item-desc">с брокколи и соусом унаги</span>
+                </div>
+                <span class="menu-item-price">1200₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Драники картофельные</span>
+                    <span class="menu-item-desc">с красной рыбой</span>
+                </div>
+                <span class="menu-item-price">800₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Дорадо в прованских травах</span>
+                    <span class="menu-item-desc">с соусом дзадзики</span>
+                </div>
+                <span class="menu-item-price">1200₽</span>
+            </div>
+
+           
+            <div class="menu-category">Десерты</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Торт Лимончелло</span>
+                </div>
+                <span class="menu-item-price">450₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Чизкейк</span>
+                </div>
+                <span class="menu-item-price">450₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Сорбет</span>
+                </div>
+                <span class="menu-item-price">150₽</span>
+            </div>
+
+            
+            <div class="menu-category" style="margin-top:22px;">Винная карта</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <div class="menu-category">Красное, новый свет</div>
+                    <span class="menu-item-desc">бутылка / бокал</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">The Grill Master Fan Club Malbec</span>
+                    <span class="menu-item-desc">Аргентина, сухое</span>
+                </div>
+                <span class="menu-item-price">1500₽/400₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Africa's Pride Shiraz</span>
+                    <span class="menu-item-desc">ЮАР, красное полусухое</span>
+                </div>
+                <span class="menu-item-price">1500₽/400₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Palo Alto Carmenere</span>
+                    <span class="menu-item-desc">Чили, красное полусухое</span>
+                </div>
+                <span class="menu-item-price">1500₽/400₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <div class="menu-category">Красное, старый свет</div>
+                    <span class="menu-item-desc">бутылка / бокал</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Levitation</span>
+                    <span class="menu-item-desc">Испания, сухое</span>
+                </div>
+                <span class="menu-item-price">2000₽/600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Malaimigo El Rebelde</span>
+                    <span class="menu-item-desc">Испания, полусухое</span>
+                </div>
+                <span class="menu-item-price">2000₽/600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Il Poggio dei Vigneti Sangiovese</span>
+                    <span class="menu-item-desc">Италия, сухое</span>
+                </div>
+                <span class="menu-item-price">2000₽/600₽</span>
+            </div>
+
+            <div class="menu-category">Игристое</div>
+            <span class="menu-item-desc">бутылка / бокал</span>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Эндемы Рислинг Брют</span>
+                    <span class="menu-item-desc">Дагестан</span>
+                </div>
+                <span class="menu-item-price">1500₽/400₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Rocca Cerrina Prosecco Брют</span>
+                </div>
+                <span class="menu-item-price">2000₽/600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Inkerman Winemaker's Selection Muscat</span>
+                </div>
+                <span class="menu-item-price">1500₽/400₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Contri Moscato Spumante</span>
+                    <span class="menu-item-desc">розовое сладкое</span>
+                </div>
+                <span class="menu-item-price">1500₽/400₽</span>
+            </div>
+
+            <div class="menu-category">Белое</div>
+            <span class="menu-item-desc">бутылка / бокал</span>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Isasa Verdejo</span>
+                    <span class="menu-item-desc">Испания, сухое</span>
+                </div>
+                <span class="menu-item-price">2000₽/600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Duffour Pere & Fils Gascogne</span>
+                    <span class="menu-item-desc">Франция, полусухое</span>
+                </div>
+                <span class="menu-item-price">1500₽/400₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Zonin 20 Ventiterre Pinot Grigio</span>
+                    <span class="menu-item-desc">Италия, сухое</span>
+                </div>
+                <span class="menu-item-price">2000₽/600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Frontera Moscato</span>
+                    <span class="menu-item-desc">Чили, сладкое</span>
+                </div>
+                <span class="menu-item-price">1500₽/400₽</span>
+            </div>
+
+            <div class="menu-category">Иное</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Красный сладкий портвейн</span>
+                </div>
+                <span class="menu-item-price">3000₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Бренди Торрес</span>
+                </div>
+                <span class="menu-item-price">3000₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Водка Orthodox</span>
+                </div>
+                <span class="menu-item-price">1200₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Джин Antidote London Dry</span>
+                </div>
+                <span class="menu-item-price">3000₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Виски Dewar's White Label</span>
+                </div>
+                <span class="menu-item-price">3000₽</span>
+            </div>
+
+            <div class="menu-category">Алкогольные коктейли</div>
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Коктейли</span>
+                    <span class="menu-item-desc">Джин Тоник, Беллини, Виски-Кола, Апероль, Мохито, Кловер Клаб, Негрони, Фокси</span>
+                </div>
+                <span class="menu-item-price">600₽</span>
+            </div>
+
+            <div class="menu-category">Лимонады</div>
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Лимонад классический с мятой</span>
+                </div>
+                <span class="menu-item-price">600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Лимонад Персик Амаретто</span>
+                </div>
+                <span class="menu-item-price">600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Лимонад Мятное Яблоко</span>
+                </div>
+                <span class="menu-item-price">600₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Лимонад Ежевика-Малина</span>
+                </div>
+                <span class="menu-item-price">600₽</span>
+            </div>
+
+            <div class="menu-category">Кофе</div>
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Эспрессо</span>
+                </div>
+                <span class="menu-item-price">150₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Капучино</span>
+                </div>
+                <span class="menu-item-price">300₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Латте</span>
+                </div>
+                <span class="menu-item-price">300₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Американо</span>
+                </div>
+                <span class="menu-item-price">200₽</span>
+            </div>
+
+            <div class="menu-category">Напитки</div>
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Чай</span>
+                    <span class="menu-item-desc">Эрл Грей, Ассам, Чебрец, Молочный улун, Жасмин, Сенча, Фруктовый</span>
+                </div>
+                <span class="menu-item-price">350₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Вода</span>
+                    <span class="menu-item-desc">газированная / негазированная, 0,5 л</span>
+                </div>
+                <span class="menu-item-price">100₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Кола</span>
+                    <span class="menu-item-desc">0,5 л</span>
+                </div>
+                <span class="menu-item-price">200₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Сок</span>
+                    <span class="menu-item-desc">в ассортименте, 0,3 л / 1 л</span>
+                </div>
+                <span class="menu-item-price">150₽/200₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Морс</span>
+                </div>
+                <span class="menu-item-price">500₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Энергетик</span>
+                    <span class="menu-item-desc">0,25 л</span>
+                </div>
+                <span class="menu-item-price">250₽</span>
+            </div>
+
+            <div class="menu-category" style="margin-top:22px;">Доставка и самовывоз после 21:00</div>
+
+            <div class="menu-category" style="font-style:italic; color:#fbe673; border-bottom-color:#c3af84; margin-top:4px;">Меню на вынос</div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Овощная тарелка</span>
+                </div>
+                <span class="menu-item-price">450₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Ассорти солений</span>
+                </div>
+                <span class="menu-item-price">450₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Свиной шашлык (маринад)</span>
+                    <span class="menu-item-desc">с лавашом, 100 г</span>
+                </div>
+                <span class="menu-item-price">120₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Куриный шашлык (маринад)</span>
+                    <span class="menu-item-desc">с лавашом, 100 г</span>
+                </div>
+                <span class="menu-item-price">100₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Колбаски гриль</span>
+                    <span class="menu-item-desc">с лавашом, 100 г</span>
+                </div>
+                <span class="menu-item-price">110₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Пицца Маргарита</span>
+                </div>
+                <span class="menu-item-price">650₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Пицца Баварская</span>
+                </div>
+                <span class="menu-item-price">850₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Пицца Пеперрони</span>
+                </div>
+                <span class="menu-item-price">700₽</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-left">
+                    <span class="menu-item-name">Пицца Груша и Горгнозола</span>
+                </div>
+                <span class="menu-item-price">700₽</span>
+            </div>
+
+        </div>
+    </div>
+
+ <script>
+(function() {
+    const menuBtn = document.getElementById('openMenuBtn');
+    const menuModal = document.getElementById('menuModal');
+    const closeMenu = document.getElementById('closeMenuModal');
+
+    function openModal(modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        setTimeout(addDishListeners, 200);
+    }
+
+    function closeModal(modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', function() { 
+        openModal(menuModal); 
+    });
+    
+    closeMenu.addEventListener('click', function() { 
+        closeModal(menuModal); 
+    });
+    
+    menuModal.addEventListener('click', function(e) {
+        if (e.target === menuModal) closeModal(menuModal);
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            if (menuModal.classList.contains('active')) closeModal(menuModal);
+        }
+    });
+
+    // ===== ФОТО ДЛЯ КАЖДОГО БЛЮДА =====
+    const photoSets = {
+        'Сет №1': ['Сет №1.jpg'],
+        'Сет №2': ['каша.jpg', 'Блинчики.jpg', 'Сырники.jpg'],
+        'Сет №3': ['Сет №3.jpg'],
+        'Фоккача с мортаделлой': ['Фоккача с мортаделлой.jpg'],
+        'Ассорти сыров': ['Ассорти сыров.jpg'],
+        'Антипасти с хамоном и фуэтом': ['Антипасти с хамоном и фуэтом.jpg'],
+        'Чиабатта с паштетами': ['Чиабатта с паштетами.jpg'],
+        'Тёплый салат с баклажанами': ['Тёплый салат с баклажанами.jpg'],
+        'Цезарь с курицей,креветкой': ['Цезарь с курицей.jpg'],
+       
+        'Зелёный салат с лососем и авокадо': ['Зелёный салат с лососем и авокадо.jpg'],
+        'Салат с дымной говядиной': ['Салат с дымной говядиной.jpg'],
+        'Батат фри с трюфелем': ['Батат фри с трюфелем.jpg'],
+        'Запечённый камамбер': ['Запечённый камамбер.jpg'],
+        'Фритто Мисто': ['Фритто Мисто.jpg'],
+        'Креветка в кляре': ['Креветка в кляре.jpg'],
+        'Брускетты': ['Брускетта с ростбифом.jpg', 'Брускетта с креветкой.jpg', 'Брускетта с лососем.jpg'],
+        'Борщ': ['Борщ.jpg'],
+        'Похмельная солянка': ['Похмельная солянка.jpg'],
+        'Финская уха': ['Финская уха.jpg'],
+        'Тальятели с морепродуктами': ['Тальятели с морепродуктами.jpg'],
+        'Качо э Пепе': ['Качо э Пепе.jpg'],
+        'Карбонара': ['Карбонара.jpg'],
+        'Болоньезе': ['Болоньезе.jpg'],
+        'Чак-ролл стейк': ['Чак-ролл стейк.jpg'],
+        'Горячая тальятта из курицы': ['тальятта.jpg'],
+        'Стейк-татаки из тунца': ['Стейк-татаки из тунца.jpg'],
+        'Драники картофельные': ['драники.jpg'],
+        'Дорадо в прованских травах': ['Дорадо в прованских травах.jpg'],
+        'Торт Лимончелло': ['Торт Лимончелло.jpg'],
+        'Чизкейк': ['Чизкейк.jpg'],
+        'Сорбет': ['Сорбет.jpg'],
+        'Лимонад классический с мятой': ['Лимонад классический с мятой.jpg'],
+        'Лимонад Персик Амаретто': ['Лимонад Персик Амаретто.jpg'],
+        'Лимонад Мятное Яблоко': ['Лимонад Мятное Яблоко.jpg'],
+        'Лимонад Ежевика-Малина': ['Лимонад Ежевика-Малина.jpg']
+    };
+
+    // ===== ПОКАЗ ФОТО С ГАЛЕРЕЕЙ =====
+    function showDishPhoto(name) {
+        let photos = photoSets[name] || [name + '.jpg'];
+        let currentIndex = 0;
+
+        function createPopup(index) {
+            const photoFile = photos[index];
+            
+            const oldPopup = document.querySelector('.dish-photo-popup');
+            if (oldPopup) oldPopup.remove();
+            
+            const popup = document.createElement('div');
+            popup.className = 'dish-photo-popup';
+            popup.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.85);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                padding: 20px;
+                cursor: pointer;
+                touch-action: none;
+            `;
+            
+            const container = document.createElement('div');
+            container.style.cssText = `
+                position: relative;
+                background: white;
+                padding: 20px 20px 20px;
+                border-radius: 20px;
+                max-width: 95%;
+                text-align: center;
+                max-height: 92vh;
+                overflow: hidden;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+                width: 100%;
+                max-width: 420px;
+                cursor: default;
+                touch-action: none;
+            `;
+            
+            // Фото
+            const img = document.createElement('img');
+            img.src = 'menu/' + photoFile;
+            img.style.cssText = `
+                max-width: 100%;
+                max-height: 60vh;
+                border-radius: 12px;
+                display: block;
+                margin: 0 auto;
+                object-fit: contain;
+                touch-action: none;
+                user-select: none;
+                -webkit-user-select: none;
+            `;
+            img.onerror = function() {
+                this.style.display = 'none';
+                const errorDiv = document.createElement('div');
+                errorDiv.style.cssText = 'padding: 40px 20px; color: #999; font-size: 16px;';
+                errorDiv.innerHTML = ` Фото не удалось загрузить<br><small style="font-size:12px;color:#ccc;">Файл: menu/${photoFile}</small>`;
+                this.parentElement.appendChild(errorDiv);
+            };
+            container.appendChild(img);
+            
+            // Название
+            const title = document.createElement('p');
+            title.style.cssText = 'margin: 12px 0 2px; font-weight: bold; font-size: 18px; color: #1a1a1a;';
+            title.textContent = name;
+            container.appendChild(title);
+            
+            // Счётчик
+            if (photos.length > 1) {
+                const counter = document.createElement('p');
+                counter.style.cssText = 'margin: 0 0 5px; font-size: 14px; color: #999;';
+                counter.textContent = `${index + 1} / ${photos.length}`;
+                container.appendChild(counter);
+            }
+            
+            // Подпись
+            const hint = document.createElement('p');
+            hint.style.cssText = 'margin: 3px 0 0; font-size: 12px; color: #aaa;';
+            hint.textContent = '(Нажмите на фон для закрытия)';
+            container.appendChild(hint);
+            
+            // ===== СТРЕЛКИ =====
+            if (photos.length > 1) {
+                // Левая стрелка
+                const leftArrow = document.createElement('button');
+                leftArrow.innerHTML = '‹';
+                leftArrow.style.cssText = `
+                    position: absolute;
+                    left: -50px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: rgba(255,255,255,0.95);
+                    border: none;
+                    color: #333;
+                    font-size: 28px;
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    z-index: 20;
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                    transition: all 0.2s;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    touch-action: manipulation;
+                `;
+                leftArrow.onmouseover = function() { 
+                    this.style.background = '#ffffff'; 
+                    this.style.transform = 'translateY(-50%) scale(1.08)';
+                };
+                leftArrow.onmouseout = function() { 
+                    this.style.background = 'rgba(255,255,255,0.95)'; 
+                    this.style.transform = 'translateY(-50%) scale(1)';
+                };
+                leftArrow.onclick = function(e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    const newIndex = window._currentPhotoIndex - 1;
+                    if (newIndex >= 0) {
+                        createPopup(newIndex);
+                    }
+                };
+                container.appendChild(leftArrow);
+                
+                // Правая стрелка
+                const rightArrow = document.createElement('button');
+                rightArrow.innerHTML = '›';
+                rightArrow.style.cssText = `
+                    position: absolute;
+                    right: -50px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: rgba(255,255,255,0.95);
+                    border: none;
+                    color: #333;
+                    font-size: 28px;
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    z-index: 20;
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                    transition: all 0.2s;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    touch-action: manipulation;
+                `;
+                rightArrow.onmouseover = function() { 
+                    this.style.background = '#ffffff'; 
+                    this.style.transform = 'translateY(-50%) scale(1.08)';
+                };
+                rightArrow.onmouseout = function() { 
+                    this.style.background = 'rgba(255,255,255,0.95)'; 
+                    this.style.transform = 'translateY(-50%) scale(1)';
+                };
+                rightArrow.onclick = function(e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    const newIndex = window._currentPhotoIndex + 1;
+                    if (newIndex < photos.length) {
+                        createPopup(newIndex);
+                    }
+                };
+                container.appendChild(rightArrow);
+                
+                // Точки-индикаторы (внутри контейнера, снизу)
+                const dotsContainer = document.createElement('div');
+                dotsContainer.style.cssText = `
+                    display: flex;
+                    justify-content: center;
+                    gap: 8px;
+                    margin-top: 10px;
+                    padding: 5px 0;
+                `;
+                photos.forEach((_, i) => {
+                    const dot = document.createElement('div');
+                    dot.style.cssText = `
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 50%;
+                        background: ${i === index ? '#333' : '#ddd'};
+                        transition: background 0.3s;
+                        cursor: pointer;
+                    `;
+                    dot.onclick = function(e) {
+                        e.stopPropagation();
+                        createPopup(i);
+                    };
+                    dotsContainer.appendChild(dot);
+                });
+                container.appendChild(dotsContainer);
+            }
+            
+            popup.appendChild(container);
+            document.body.appendChild(popup);
+            
+            window._currentPhotoIndex = index;
+            window._currentPhotos = photos;
+            
+            // ===== СВАЙП ДЛЯ ТЕЛЕФОНА =====
+            let startX = 0;
+            let startY = 0;
+            
+            popup.addEventListener('touchstart', function(e) {
+                const touch = e.touches[0];
+                startX = touch.clientX;
+                startY = touch.clientY;
+            }, { passive: true });
+            
+            popup.addEventListener('touchend', function(e) {
+                if (!startX) return;
+                const touch = e.changedTouches[0];
+                const diffX = touch.clientX - startX;
+                const diffY = touch.clientY - startY;
+                
+                // Если свайп влево-вправо (больше чем вверх-вниз)
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 30) {
+                    e.preventDefault();
+                    if (diffX < 0) {
+                        // Свайп влево → следующее фото
+                        const newIndex = window._currentPhotoIndex + 1;
+                        if (newIndex < photos.length) createPopup(newIndex);
+                    } else {
+                        // Свайп вправо → предыдущее фото
+                        const newIndex = window._currentPhotoIndex - 1;
+                        if (newIndex >= 0) createPopup(newIndex);
+                    }
+                }
+                startX = 0;
+                startY = 0;
+            }, { passive: false });
+            
+            // Закрытие по клику на фон
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) {
+                    this.remove();
+                }
+            });
+            
+            // Закрытие по Escape
+            const escHandler = function(e) {
+                if (e.key === 'Escape') {
+                    const popupEl = document.querySelector('.dish-photo-popup');
+                    if (popupEl) {
+                        popupEl.remove();
+                        document.removeEventListener('keydown', escHandler);
+                    }
+                }
+            };
+            document.addEventListener('keydown', escHandler);
+        }
+        
+        createPopup(0);
+    }
+
+    // ===== ДОБАВЛЯЕМ ОБРАБОТЧИКИ =====
+    function addDishListeners() {
+        document.querySelectorAll('.menu-item-name').forEach(el => {
+            if (el._listenersAdded) return;
+            el._listenersAdded = true;
+            
+            el.addEventListener('click', function(e) {
+                showDishPhoto(this.textContent.trim());
+            });
+            
+            let timer;
+            el.addEventListener('touchstart', function(e) {
+                timer = setTimeout(() => {
+                    showDishPhoto(this.textContent.trim());
+                }, 500);
+            });
+            
+            el.addEventListener('touchend', function() {
+                clearTimeout(timer);
+            });
+            
+            el.addEventListener('touchmove', function() {
+                clearTimeout(timer);
+            });
+            
+            el.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                showDishPhoto(this.textContent.trim());
+            });
+        });
+    }
+
+    setTimeout(addDishListeners, 500);
+})();
+</script>
+
+
+</body>
+</html>
